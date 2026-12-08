@@ -328,69 +328,54 @@ summary { display: list-item; }
 }
 }
 @media (max-width: 767px) {
-  .hero-inner,
-  .hero .container,
-  .hero .in {
-    display: grid;
-    grid-template-columns: minmax(0, 1.2fr) minmax(110px, 0.85fr);
-    align-items: center;
-    gap: 12px;
-  }
-
-  .hero .hv,
-  .hero .hero-grow {
+  .fb,
+  .fo {
     width: 100%;
-    max-width: 165px;
-    height: auto;
-    justify-self: end;
+    overflow-x: clip;
   }
 
-  .hero h1 {
-    font-size: clamp(1.45rem, 6.2vw, 2rem);
-    line-height: 1.15;
+  .fb .in,
+  .fo .in {
+    width: 100%;
+    padding-inline: 20px;
+    box-sizing: border-box;
   }
-}
-@media (max-width: 767px) {
-  /* Pisahkan brand "soulgrow" di kiri dan tombol menu (.mn) di kanan */
-  .hero .bar {
+
+  .fo .in {
     display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 12px;
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .fo .ftop {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 14px;
     width: 100%;
   }
 
-  .hero .brand {
+  .fo .ar {
+    position: static !important;
+    display: flex !important;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    margin-inline: auto;
+  }
+
+  .fo .ar > * {
+    position: static !important;
+    max-width: 100%;
+    margin: 0;
+  }
+
+  .fo .ar svg,
+  .fo .ar img {
+    max-width: 36px;
+    height: auto;
     flex-shrink: 0;
-  }
-
-  .hero .mn {
-    margin-left: auto;
-    flex-shrink: 0;
-  }
-
-  /* Tombol menu (<summary>) menjadi full coral saat ditekan / aktif */
-  .hero .mn summary,
-  .hero .menu-btn,
-  .hero .nav-toggle,
-  .hero button,
-  .hero .btn {
-    -webkit-tap-highlight-color: transparent;
-    cursor: pointer;
-    transition:
-      background-color 0.16s ease,
-      color 0.16s ease,
-      border-color 0.16s ease;
-  }
-
-  .hero .mn summary:active,
-  .hero .mn[open] > summary:active,
-  .hero .menu-btn:active,
-  .hero .nav-toggle:active,
-  .hero button:active,
-  .hero .btn:active {
-    background-color: #FF6B57 !important;
-    border-color: #FF6B57 !important;
-    color: #FFFFFF !important;
   }
 }
