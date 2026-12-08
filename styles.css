@@ -295,7 +295,7 @@ summary { display: list-item; }
   }
 }
 
-.path-float {
+.pc.path-float {
   transform: translate3d(0, 0, 0) scale(1);
   box-shadow: 0 16px 36px rgba(24, 23, 74, 0.11), 0 6px 14px rgba(24, 23, 74, 0.05);
   animation: soulgrowShadowPop 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
@@ -305,48 +305,44 @@ summary { display: list-item; }
     border-color 0.25s ease;
 }
 
-.path-float--right {
+.pc.path-float--right {
   animation-delay: 0.1s;
 }
 
 /* Efek pop-up bayangan saat kursor diarahkan atau fokus di dalam kartu */
-.path-float:hover,
-.path-float:focus-within {
+.pc.path-float:hover,
+.pc.path-float:focus-within {
   transform: translate3d(0, -5px, 0) scale(1.015);
   box-shadow: 0 26px 54px rgba(24, 23, 74, 0.18), 0 10px 22px rgba(24, 23, 74, 0.08);
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .path-float,
-  .path-float--right,
-  .path-float:hover,
-  .path-float:focus-within {
+  .pc.path-float,
+  .pc.path-float--right,
+  .pc.path-float:hover,
+  .pc.path-float:focus-within {
     animation: none;
     transform: none;
     transition: none;
   }
 }
-}
+
 @media (max-width: 767px) {
   .fb,
   .fo {
     width: 100%;
     overflow-x: clip;
   }
-
-  .fb .in,
   .fo .in {
     width: 100%;
     padding-inline: 20px;
     box-sizing: border-box;
   }
-
   .fo .in {
     display: flex;
     flex-direction: column;
     gap: 20px;
   }
-
   .fo .ftop {
     display: flex;
     flex-direction: column;
@@ -354,7 +350,6 @@ summary { display: list-item; }
     gap: 14px;
     width: 100%;
   }
-
   .fo .ar {
     position: static !important;
     display: flex !important;
@@ -365,13 +360,11 @@ summary { display: list-item; }
     width: 100%;
     margin-inline: auto;
   }
-
   .fo .ar > * {
     position: static !important;
     max-width: 100%;
     margin: 0;
   }
-
   .fo .ar svg,
   .fo .ar img {
     max-width: 36px;
