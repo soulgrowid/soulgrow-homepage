@@ -282,3 +282,34 @@ summary { display: list-item; }
     will-change: auto;
   }
 }
+@keyframes soulgrowFloat {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -6px, 0);
+  }
+}
+
+.path-float {
+  animation: soulgrowFloat 5.6s ease-in-out infinite;
+}
+
+.path-float--right {
+  animation-delay: -2.4s;
+  animation-duration: 6.2s;
+}
+
+/* Jeda gerakan saat kursor diarahkan atau fokus di dalam kartu agar nyaman diklik */
+.path-float:hover,
+.path-float:focus-within {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .path-float,
+  .path-float--right {
+    animation: none;
+    transform: none;
+  }
+}
