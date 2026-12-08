@@ -84,21 +84,21 @@
         <p class="eco-p">Melalui program pengembangan, komunitas kolaboratif, dan akses terhadap berbagai peluang, Soulgrow membangun ekosistem yang saling terhubung dan memberi setiap individu kebebasan untuk bertumbuh sesuai kebutuhan, aspirasi, dan jalannya masing-masing.</p>
       </div>
       <div class="cg">
-        <div class="cw">
+        <div class="cw reveal">
           <div class="cd tone-coral">
             <h3 class="d">Develop</h3>
             <p>Ruang bagi individu untuk mengenali potensi dan mengembangkan kapasitas melalui pengalaman nyata, proyek, tantangan, serta kolaborasi.</p>
             <span class="tag">Soulgrow Programs</span>
           </div>
         </div>
-        <div class="cw">
+        <div class="cw reveal">
           <div class="cd tone-sun">
             <h3 class="d">Connect</h3>
             <p>Lingkungan yang mempertemukan individu dengan orang-orang yang memiliki nilai dan semangat bertumbuh bersama, sekaligus membuka ruang untuk saling mendukung dan berkolaborasi.</p>
             <span class="tag">Soulgrow Community</span>
           </div>
         </div>
-        <div class="cw">
+        <div class="cw reveal">
           <div class="cd tone-lilac">
             <h3 class="d">Access</h3>
             <p>Jembatan menuju berbagai peluang, sumber daya, jaringan, dan kemitraan yang relevan dengan aspirasi serta arah pertumbuhan setiap individu.</p>
@@ -238,5 +238,21 @@
     </div>
   </div>
 </div>
+  <script>
+  const revealEls = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver(
+    (entries, obs) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+          obs.unobserve(entry.target);
+        }
+      });
+    },
+    { threshold: 0.15 }
+  );
+
+  revealEls.forEach((el) => observer.observe(el));
+</script>
 </body>
 </html>
