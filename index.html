@@ -258,23 +258,36 @@
   revealEls.forEach((el) => observer.observe(el));
 </script>
   <script>
-  const heroGrowTargets = document.querySelectorAll('.hero-grow');
-  if (heroGrowTargets.length) {
-    const heroGrowObserver = new IntersectionObserver(
-      (entries) => {
+  (() => {
+    const heroGrowEls = document.querySelectorAll('.hero-grow');
+    if (!heroGrowEls.length) return;
+
+    const triggerGrow = (el) => {
+      requestAnimationFrame(() => {
+        el.classList.add('is-grown');
+      });
+    };
+
+    // Elemen hero langsung terlihat saat awal buka halaman; picu sekali lalu lepas observer
+    if (!('IntersectionObserver' in window)) {
+      heroGrowEls.forEach(triggerGrow);
+      return;
+    }
+
+    const observer = new IntersectionObserver(
+      (entries, obs) => {
         entries.forEach((entry) => {
           if (entry.isIntersecting) {
-            entry.target.classList.add('is-grown');
-          } else {
-            entry.target.classList.remove('is-grown');
+            triggerGrow(entry.target);
+            obs.unobserve(entry.target);
           }
         });
       },
-      { threshold: 0.1 }
+      { threshold: 0.05 }
     );
 
-    heroGrowTargets.forEach((el) => heroGrowObserver.observe(el));
-  }
+    heroGrowEls.forEach((el) => observer.observe(el));
+  })();
 </script>
 </body>
 </html>
