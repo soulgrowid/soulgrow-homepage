@@ -255,18 +255,23 @@
 
   revealEls.forEach((el) => observer.observe(el));
 </script>
-  <script>
-  const heroVisual = document.querySelector('.hv');
-  if (heroVisual && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    window.addEventListener('mousemove', (e) => {
-      const x = (e.clientX / window.innerWidth - 0.5) * -18;
-      const y = (e.clientY / window.innerHeight - 0.5) * -18;
-      heroVisual.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0)`;
-    });
+ <script>
+  const heroGrowEls = document.querySelectorAll('.hero-grow');
+  if (heroGrowEls.length) {
+    const heroObserver = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-grown');
+          } else {
+            entry.target.classList.remove('is-grown');
+          }
+        });
+      },
+      { threshold: 0.15 }
+    );
 
-    window.addEventListener('mouseleave', () => {
-      heroVisual.style.transform = 'translate3d(0, 0, 0)';
-    });
+    heroGrowEls.forEach((el) => heroObserver.observe(el));
   }
 </script>
 </body>
