@@ -351,96 +351,46 @@ summary { display: list-item; }
   }
 }
 @media (max-width: 767px) {
-  /* 1. Hero section: alur vertikal rapi, tidak dipaksa 2 kolom / rata kanan */
-  .hero,
-  .hero .in,
-  .hero-inner,
-  .hero .container {
+  /* Pisahkan brand "soulgrow" di kiri dan tombol menu (.mn) di kanan */
+  .hero .bar {
     display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    text-align: left;
-    gap: 20px;
-  }
-
-  .hero .hv,
-  .hero .hero-grow,
-  .hero svg {
-    width: 100%;
-    max-width: 260px;
-    height: auto;
-    align-self: center;
-    justify-self: auto;
-  }
-
-  /* 2. Stories of Growth: kolom & kartu berada di tengah */
-  .stories-grid,
-  .story-list,
-  .stories .grid,
-  [class*="stor"] [class*="grid"],
-  [class*="stor"] [class*="list"] {
-    display: flex !important;
-    flex-direction: column !important;
-    align-items: center !important;
-    gap: 20px;
-  }
-
-  .stories-grid > *,
-  .story-list > *,
-  .stories .grid > *,
-  .story-card,
-  .story-item {
-    width: 100%;
-    max-width: 340px;
-    margin-inline: auto;
-  }
-
-  /* 3. Elemen paling bawah: menyesuaikan & tidak menumpuk */
-  footer,
-  .site-footer,
-  [class*="footer"] {
-    position: relative;
-    overflow-x: clip;
-  }
-
-  footer *,
-  .site-footer *,
-  [class*="footer"] * {
-    max-width: 100%;
-  }
-
-  .bottom-icons,
-  .footer-icons,
-  .decor-icons,
-  [class*="footer"] [class*="icon"],
-  [class*="bottom"] [class*="icon"] {
-    position: static !important;
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
     align-items: center;
+    justify-content: space-between;
     gap: 12px;
-    margin-inline: auto;
+    width: 100%;
   }
 
-  /* Tombol menu di hero menjadi full coral saat ditekan di HP */
+  .hero .brand {
+    flex-shrink: 0;
+  }
+
+  .hero .mn {
+    margin-left: auto;
+    flex-shrink: 0;
+  }
+
+  /* Tombol menu (<summary>) menjadi full coral saat ditekan / aktif */
+  .hero .mn summary,
   .hero .menu-btn,
   .hero .nav-toggle,
   .hero button,
   .hero .btn {
     -webkit-tap-highlight-color: transparent;
+    cursor: pointer;
     transition:
       background-color 0.16s ease,
       color 0.16s ease,
       border-color 0.16s ease;
   }
 
+  .hero .mn summary:active,
+  .hero .mn[open] > summary:active,
   .hero .menu-btn:active,
   .hero .nav-toggle:active,
   .hero button:active,
   .hero .btn:active {
-    background-color: #FF6B57;
-    border-color: #FF6B57;
-    color: #FFFFFF;
+    background-color: #FF6B57 !important;
+    border-color: #FF6B57 !important;
+    color: #FFFFFF !important;
   }
 }
