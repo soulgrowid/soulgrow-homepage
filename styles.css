@@ -351,18 +351,43 @@ summary { display: list-item; }
   }
 }
 @media (max-width: 767px) {
-  /* 1. Pusatkan kolom foto/kartu di Stories of Growth */
+  /* 1. Hero section: alur vertikal rapi, tidak dipaksa 2 kolom / rata kanan */
+  .hero,
+  .hero .in,
+  .hero-inner,
+  .hero .container {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    text-align: left;
+    gap: 20px;
+  }
+
+  .hero .hv,
+  .hero .hero-grow,
+  .hero svg {
+    width: 100%;
+    max-width: 260px;
+    height: auto;
+    align-self: center;
+    justify-self: auto;
+  }
+
+  /* 2. Stories of Growth: kolom & kartu berada di tengah */
   .stories-grid,
   .story-list,
-  .stories .grid {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr);
-    justify-items: center;
+  .stories .grid,
+  [class*="stor"] [class*="grid"],
+  [class*="stor"] [class*="list"] {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
     gap: 20px;
   }
 
   .stories-grid > *,
   .story-list > *,
+  .stories .grid > *,
   .story-card,
   .story-item {
     width: 100%;
@@ -370,16 +395,26 @@ summary { display: list-item; }
     margin-inline: auto;
   }
 
-  /* 2. Rapikan hiasan icon di bagian paling bawah */
+  /* 3. Elemen paling bawah: menyesuaikan & tidak menumpuk */
   footer,
   .site-footer,
-  .bottom-decor-wrap {
+  [class*="footer"] {
+    position: relative;
     overflow-x: clip;
+  }
+
+  footer *,
+  .site-footer *,
+  [class*="footer"] * {
+    max-width: 100%;
   }
 
   .bottom-icons,
   .footer-icons,
-  .decor-icons {
+  .decor-icons,
+  [class*="footer"] [class*="icon"],
+  [class*="bottom"] [class*="icon"] {
+    position: static !important;
     display: flex;
     flex-wrap: wrap;
     justify-content: center;
@@ -388,16 +423,7 @@ summary { display: list-item; }
     margin-inline: auto;
   }
 
-  .bottom-icons img,
-  .bottom-icons svg,
-  .footer-icons img,
-  .footer-icons svg,
-  .decor-icon {
-    max-width: 36px;
-    height: auto;
-  }
-
-  /* 3. Tombol menu di hero section menjadi full coral saat dipencet di HP */
+  /* Tombol menu di hero menjadi full coral saat ditekan di HP */
   .hero .menu-btn,
   .hero .nav-toggle,
   .hero button,
