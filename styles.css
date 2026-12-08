@@ -282,37 +282,50 @@ summary { display: list-item; }
     will-change: auto;
   }
 }
-@keyframes soulgrowFloat {
-  0%, 100% {
-    transform: translate3d(0, 0, 0);
+@keyframes soulgrowShadowPop {
+  0% {
+    opacity: 0.72;
+    transform: translate3d(0, 8px, 0) scale(0.985);
+    box-shadow: 0 4px 12px rgba(24, 23, 74, 0.04);
   }
-  50% {
-    transform: translate3d(0, -6px, 0);
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+    box-shadow: 0 16px 36px rgba(24, 23, 74, 0.11), 0 6px 14px rgba(24, 23, 74, 0.05);
   }
 }
 
 .path-float {
-  transform: translate3d(0, 0, 0);
-  box-shadow: 0 14px 32px rgba(24, 23, 74, 0.08), 0 4px 12px rgba(24, 23, 74, 0.04);
+  transform: translate3d(0, 0, 0) scale(1);
+  box-shadow: 0 16px 36px rgba(24, 23, 74, 0.11), 0 6px 14px rgba(24, 23, 74, 0.05);
+  animation: soulgrowShadowPop 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
   transition:
-    transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
-    box-shadow 0.28s cubic-bezier(0.22, 1, 0.36, 1),
-    border-color 0.28s ease;
+    transform 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.25s ease;
 }
 
+.path-float--right {
+  animation-delay: 0.1s;
+}
+
+/* Efek pop-up bayangan saat kursor diarahkan atau fokus di dalam kartu */
 .path-float:hover,
 .path-float:focus-within {
-  transform: translate3d(0, -3px, 0);
-  box-shadow: 0 22px 44px rgba(24, 23, 74, 0.14), 0 8px 18px rgba(24, 23, 74, 0.07);
+  transform: translate3d(0, -5px, 0) scale(1.015);
+  box-shadow: 0 26px 54px rgba(24, 23, 74, 0.18), 0 10px 22px rgba(24, 23, 74, 0.08);
 }
 
 @media (prefers-reduced-motion: reduce) {
   .path-float,
+  .path-float--right,
   .path-float:hover,
   .path-float:focus-within {
+    animation: none;
     transform: none;
     transition: none;
   }
+}
 }
 @media (max-width: 767px) {
   .hero-inner,
@@ -335,5 +348,73 @@ summary { display: list-item; }
   .hero h1 {
     font-size: clamp(1.45rem, 6.2vw, 2rem);
     line-height: 1.15;
+  }
+}
+@media (max-width: 767px) {
+  /* 1. Pusatkan kolom foto/kartu di Stories of Growth */
+  .stories-grid,
+  .story-list,
+  .stories .grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: center;
+    gap: 20px;
+  }
+
+  .stories-grid > *,
+  .story-list > *,
+  .story-card,
+  .story-item {
+    width: 100%;
+    max-width: 340px;
+    margin-inline: auto;
+  }
+
+  /* 2. Rapikan hiasan icon di bagian paling bawah */
+  footer,
+  .site-footer,
+  .bottom-decor-wrap {
+    overflow-x: clip;
+  }
+
+  .bottom-icons,
+  .footer-icons,
+  .decor-icons {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+    margin-inline: auto;
+  }
+
+  .bottom-icons img,
+  .bottom-icons svg,
+  .footer-icons img,
+  .footer-icons svg,
+  .decor-icon {
+    max-width: 36px;
+    height: auto;
+  }
+
+  /* 3. Tombol menu di hero section menjadi full coral saat dipencet di HP */
+  .hero .menu-btn,
+  .hero .nav-toggle,
+  .hero button,
+  .hero .btn {
+    -webkit-tap-highlight-color: transparent;
+    transition:
+      background-color 0.16s ease,
+      color 0.16s ease,
+      border-color 0.16s ease;
+  }
+
+  .hero .menu-btn:active,
+  .hero .nav-toggle:active,
+  .hero button:active,
+  .hero .btn:active {
+    background-color: #FF6B57;
+    border-color: #FF6B57;
+    color: #FFFFFF;
   }
 }
