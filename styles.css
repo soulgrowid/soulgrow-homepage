@@ -182,3 +182,24 @@ summary { display: list-item; }
     transition: none;
   }
 }
+.cd {
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.cd:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 14px 28px rgba(0, 0, 0, 0.16);
+}
+
+.hv {
+  transition: transform 0.25s ease-out;
+  will-change: transform;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cd,
+  .hv {
+    transition: none;
+    transform: none !important;
+  }
+}
