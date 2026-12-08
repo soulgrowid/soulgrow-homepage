@@ -203,3 +203,26 @@ summary { display: list-item; }
     transform: none !important;
   }
 }
+.hero-grow {
+  opacity: 0;
+  transform: translateY(26px) scaleY(0.72);
+  transform-origin: bottom center;
+  transition:
+    opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform, opacity;
+}
+
+.hero-grow.is-grown {
+  opacity: 1;
+  transform: translateY(0) scaleY(1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-grow {
+    opacity: 1;
+    transform: none;
+    transition: none;
+    will-change: auto;
+  }
+}
